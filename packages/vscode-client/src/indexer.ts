@@ -36,7 +36,8 @@ export interface HostIndexingOptions {
   canonicalUri(uri: vscode.Uri): Promise<vscode.Uri | undefined>;
 }
 
-export interface WorkspaceIndexer extends vscode.Disposable {
+export interface WorkspaceIndexer {
+  dispose(): void;
   refresh(changedUris?: readonly vscode.Uri[]): Promise<boolean>;
   workspaceGlobs(): readonly string[];
   isCandidate(uri: vscode.Uri): boolean;

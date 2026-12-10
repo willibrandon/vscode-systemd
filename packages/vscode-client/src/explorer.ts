@@ -14,7 +14,8 @@ import {
 
 const viewId = "systemd.explorer";
 
-export interface SystemdExplorer extends vscode.Disposable {
+export interface SystemdExplorer {
+  dispose(): void;
   refresh(): Promise<void>;
   sourceFor(element: unknown): vscode.Uri | undefined;
   dropInTargetFor(element: unknown): DropInTarget | undefined;

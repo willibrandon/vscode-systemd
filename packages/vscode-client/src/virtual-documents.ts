@@ -9,7 +9,8 @@ import type { DependencyGraph } from "@systemd/language-server/protocol";
 const effectiveScheme = "systemd-effective";
 const graphScheme = "systemd-dependency-graph";
 
-export interface VirtualDocuments extends vscode.Disposable {
+export interface VirtualDocuments {
+  dispose(): void;
   showEffective(source: vscode.Uri): Promise<void>;
   showDependencyGraph(source: vscode.Uri | undefined): Promise<void>;
   refreshEffectiveDocuments(): Promise<void>;
